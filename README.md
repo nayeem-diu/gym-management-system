@@ -133,9 +133,9 @@ This project currently uses the browser's **LocalStorage** to store application 
 
 **Project:** Fitness Iron Gym Management System
 
-## 🎥 Project Demo
+## 🎥 Project Demo (Click on the image)
 
-[![Fitness Iron Gym Demo](https://img.youtube.com/vi/ABC123XYZ/0.jpg)](https://www.youtube.com/watch?v=ABC123XYZ)
+[![Gym-managementsystem Project Demo](https://img.youtube.com/vi/X7unaAWXiUY/hqdefault.jpg)](https://youtu.be/X7unaAWXiUY)
 
 ## 📄 License
 
