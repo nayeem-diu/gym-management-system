@@ -144,3 +144,19 @@ This project is distributed under the license included in the repository. See th
 ---
 
 ⭐ If you find this project useful, consider giving the repository a star!
+
+## 📞 Contact Me
+
+<p align="center">
+  <a href="https://t.me/ahmed_nayeem" target="_blank">
+    <img src="https://img.shields.io/badge/Telegram-Contact%20Me-26A5E4?style=for-the-badge&logo=telegram&logoColor=white" alt="Telegram">
+  </a>
+  &nbsp;
+  <a href="mailto:info.ishtiaque@gmail.com">
+    <img src="https://img.shields.io/badge/Email-Send%20Message-EA4335?style=for-the-badge&logo=gmail&logoColor=white" alt="Email">
+  </a>
+</p>
+
+<p align="center">
+  Feel free to contact me for collaboration, project inquiries, or any questions.
+</p>
