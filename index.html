@@ -1,0 +1,868 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Fitness Iron Gym — Management System</title>
+    <link rel="icon" type="image/png" href="irongym.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Oswald:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<div class="app-layout">
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-badge">FIG</div>
+            <div class="brand-text">
+                <h1>FITNESS IRON GYM</h1>
+                <span>By Md. Aynal Islam</span>
+            </div>
+        </div>
+
+        <div class="manager-pill">
+            <div class="dot"></div>
+            <div>
+                <small>Active Manager</small>
+                <strong id="sidebarManagerName">Md. Aynal Islam</strong>
+            </div>
+        </div>
+
+        <nav class="nav-list" id="mainNav">
+            <button class="nav-btn active" data-section="sec-register"><span>➕</span> Member Registration</button>
+            <button class="nav-btn" data-section="sec-renew"><span>🔄</span> Membership Renew</button>
+            <button class="nav-btn" data-section="sec-total"><span>👥</span> Total Members</button>
+            <button class="nav-btn" data-section="sec-active"><span>⚡</span> Active Members</button>
+            <button class="nav-btn" data-section="sec-attendance"><span>📋</span> Today's Attendance</button>
+            <button class="nav-btn" data-section="sec-trainers"><span>🏋️</span> Trainer Details</button>
+            <button class="nav-btn" data-section="sec-addons"><span>🛒</span> Add-On Item</button>
+            <button class="nav-btn" data-section="sec-billing"><span>💳</span> Billing Section</button>
+            <button class="nav-btn" data-section="sec-receipt"><span>🧾</span> Money Receipt</button>
+            <button class="nav-btn" data-section="sec-admin"><span>🛡️</span> Admin Portal</button>
+        </nav>
+
+        <div class="sidebar-footer">
+            <div class="stat-mini">
+                <span>Active / Total</span>
+                <strong id="sidebarCount">0 / 0</strong>
+            </div>
+            <div class="author-tag">Author: Md. Aynal Islam</div>
+        </div>
+    </aside>
+
+    <!-- MAIN WORKSPACE -->
+    <main class="main-content">
+        <!-- TOP BAR WITH DROPDOWN MENU -->
+        <header class="topbar">
+            <div>
+                <h2 id="pageTitle">Member Registration</h2>
+                <p class="subtitle" id="pageSubtitle">Register new members with auto Unique ID, Billing integration & Money Receipt</p>
+            </div>
+
+            <div class="topbar-actions">
+                <div class="dropdown">
+                    <button class="btn btn-outline dropdown-toggle" id="quickMenuBtn">
+                        ☰ Quick Navigation Dropdown ▾
+                    </button>
+                    <div class="dropdown-menu" id="quickMenuList">
+                        <a href="#" data-target="sec-register">➕ Member Registration</a>
+                        <a href="#" data-target="sec-renew">🔄 Membership Renew</a>
+                        <a href="#" data-target="sec-total">👥 Total Members</a>
+                        <a href="#" data-target="sec-active">⚡ Active Members</a>
+                        <a href="#" data-target="sec-attendance">📋 Today's Attendance</a>
+                        <a href="#" data-target="sec-trainers">🏋️ Trainer Details</a>
+                        <a href="#" data-target="sec-addons">🛒 Add-On Item</a>
+                        <a href="#" data-target="sec-billing">💳 Billing Section</a>
+                        <a href="#" data-target="sec-receipt">🧾 Money Receipt</a>
+                        <hr>
+                        <a href="#" data-target="sec-admin" data-admintab="admin-cancel">🛡️ Admin: Cancel Membership</a>
+                        <a href="#" data-target="sec-admin" data-admintab="admin-reported">🚩 Admin: Reported Members</a>
+                        <a href="#" data-target="sec-admin" data-admintab="admin-summary">📊 Admin: Attendance Summary</a>
+                        <a href="#" data-target="sec-admin" data-admintab="admin-package">📦 Admin: Create Package</a>
+                        <a href="#" data-target="sec-admin" data-admintab="admin-addon">🛍️ Admin: Create Add-On</a>
+                        <a href="#" data-target="sec-admin" data-admintab="admin-manager">👔 Admin: Manager Control</a>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- 1. MEMBER REGISTRATION -->
+        <section id="sec-register" class="page-section active">
+            <div class="card">
+                <div class="card-header">
+                    <h3>New Member Admission Form</h3>
+                    <span class="badge badge-amber">Auto Unique ID: <strong id="previewUniqueId">FIG-1005</strong></span>
+                </div>
+
+                <form id="registrationForm" class="form-grid">
+                    <div class="form-group">
+                        <label>Auto Unique ID</label>
+                        <input type="text" id="regUniqueId" readonly class="readonly-input" />
+                    </div>
+
+                    <div class="form-group">
+                        <label>Full Name *</label>
+                        <input type="text" id="regName" placeholder="e.g., Tanvir Hasan" required />
+                    </div>
+
+                    <div class="form-group">
+                        <label>Father's Name *</label>
+                        <input type="text" id="regFather" placeholder="Father's full name" required />
+                    </div>
+
+                    <div class="form-group">
+                        <label>Mother's Name *</label>
+                        <input type="text" id="regMother" placeholder="Mother's full name" required />
+                    </div>
+
+                    <div class="form-group">
+                        <label>Gender *</label>
+                        <select id="regGender" required>
+                            <option value="Male">Male</option>
+                            <option value="Female">Female</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Workout Time Slot *</label>
+                        <select id="regTime" required>
+                            <option value="Male Time (6:00 AM - 1:30 PM & 5:30 PM - 11:00 PM)">Male Time (6:00 AM - 1:30 PM & 5:30 PM - 11:00 PM)</option>
+                            <option value="Female Time (2:00 PM - 5:00 PM)">Female Time (2:00 PM - 5:00 PM)</option>
+                            <option value="Combined Time (All Day Access)">Combined Time (All Day Access)</option>
+                        </select>
+                        <small class="hint-text" id="femaleTimeHint">Note: Female dedicated shift is strictly 2:00 PM to 5:00 PM.</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Phone Number *</label>
+                        <input type="tel" id="regPhone" placeholder="017XXXXXXXX" required />
+                    </div>
+
+                    <div class="form-group">
+                        <label>Profession *</label>
+                        <select id="regProfession" required>
+                            <option value="Student">Student</option>
+                            <option value="Housewife">Housewife</option>
+                            <option value="Service Holder">Service Holder</option>
+                            <option value="Businessman">Businessman</option>
+                            <option value="Bouncer">Bouncer</option>
+                            <option value="Others">Others</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group span-2">
+                        <label>Current Address *</label>
+                        <input type="text" id="regAddress" placeholder="House, Road, Area, City" required />
+                    </div>
+
+                    <div class="form-group">
+                        <label>Member Photo (Upload)</label>
+                        <input type="file" id="regPhoto" accept="image/*" />
+                    </div>
+
+                    <div class="form-group">
+                        <label>NID or Birth Certificate (PDF Upload)</label>
+                        <input type="file" id="regNidPdf" accept="application/pdf" />
+                    </div>
+
+                    <div class="form-group">
+                        <label>Personal Trainer Required?</label>
+                        <select id="regHasTrainer">
+                            <option value="No">No</option>
+                            <option value="Yes">Yes</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group hidden" id="trainerSelectGroup">
+                        <label>Select & Assign Trainer</label>
+                        <select id="regTrainerSelect"></select>
+                    </div>
+
+                    <!-- Trainer Preview Box -->
+                    <div class="span-2 hidden" id="selectedTrainerPreview"></div>
+
+                    <div class="form-group">
+                        <label>Choose Subscription Package *</label>
+                        <select id="regPackage" required></select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Admission Fee (Tk)</label>
+                        <input type="number" id="regAdmissionFee" value="1000" readonly class="readonly-input" />
+                    </div>
+
+                    <div class="form-group">
+                        <label>Paid Amount (Tk) *</label>
+                        <input type="number" id="regPaidAmount" min="0" required />
+                    </div>
+
+                    <div class="form-group">
+                        <label>Added By Manager (Active)</label>
+                        <input type="text" id="regManagerName" readonly class="readonly-input" />
+                    </div>
+
+                    <div class="span-2 fee-summary-bar">
+                        <div>
+                            <span>Admission Fee: <strong id="sumAdm">1000 Tk</strong></span> +
+                            <span>Package Fee: <strong id="sumPkg">1200 Tk</strong></span> =
+                            <span class="total-highlight">Total Payable: <strong id="sumTotal">2200 Tk</strong></span>
+                        </div>
+                        <div>
+                            Due Amount: <strong id="sumDue" class="text-danger">0 Tk</strong>
+                        </div>
+                    </div>
+
+                    <div class="span-2 form-actions">
+                        <button type="submit" class="btn btn-primary btn-lg">
+                            ✅ Add Member and Add with Billing
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        <!-- 2. MEMBERSHIP RENEW -->
+        <section id="sec-renew" class="page-section">
+            <div class="card">
+                <div class="card-header">
+                    <h3>Renew Membership & Add to Active Zone</h3>
+                </div>
+                <form id="renewForm" class="form-grid">
+                    <div class="form-group">
+                        <label>Enter Member Unique ID *</label>
+                        <div class="input-with-btn">
+                            <input type="text" id="renewUniqueId" placeholder="e.g., FIG-1001" required />
+                            <button type="button" class="btn btn-outline" id="btnLookupRenew">Fetch</button>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Member Name</label>
+                        <input type="text" id="renewMemberName" readonly class="readonly-input" placeholder="Auto-filled..." />
+                    </div>
+
+                    <div class="form-group">
+                        <label>Choose Renewal Package *</label>
+                        <select id="renewPackage" required></select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Paid Amount (Tk) *</label>
+                        <input type="number" id="renewPaidAmount" min="0" required />
+                    </div>
+
+                    <div class="form-group">
+                        <label>Prepared By (Active Manager)</label>
+                        <input type="text" id="renewManagerName" readonly class="readonly-input" />
+                    </div>
+
+                    <div class="span-2 form-actions">
+                        <button type="submit" class="btn btn-primary">🔄 Renew, Update Billing & Generate Receipt</button>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        <!-- 3. TOTAL MEMBERS -->
+        <section id="sec-total" class="page-section">
+            <div class="card">
+                <div class="card-header">
+                    <h3>All Registered Members Directory</h3>
+                    <div class="filter-bar">
+                        <input type="text" id="searchTotalMember" placeholder="Search by ID, Name, Phone..." />
+                        <select id="filterMemberStatus">
+                            <option value="all">All Status</option>
+                            <option value="active">🟢 Active Only</option>
+                            <option value="inactive">🔴 Inactive Only</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="member-cards-grid" id="totalMembersGrid"></div>
+            </div>
+        </section>
+
+        <!-- 4. ACTIVE MEMBERS -->
+        <section id="sec-active" class="page-section">
+            <div class="card">
+                <div class="card-header">
+                    <h3>Active Members (Running Subscription)</h3>
+                    <span class="badge badge-green" id="activeCountBadge">0 Active</span>
+                </div>
+                <div class="table-responsive">
+                    <table class="data-table">
+                        <thead>
+                        <tr>
+                            <th>Member</th>
+                            <th>Shift & Package</th>
+                            <th>Trainer</th>
+                            <th>বাকি দিন (Remaining)</th>
+                            <th>জিম করেছে (Attended)</th>
+                            <th>Accounts (Payable / Due)</th>
+                            <th>Actions / Crime Control</th>
+                        </tr>
+                        </thead>
+                        <tbody id="activeMembersTbody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. TODAY'S ATTENDANCE -->
+        <section id="sec-attendance" class="page-section">
+            <div class="card">
+                <div class="card-header">
+                    <h3>Today's Attendance Sheet (<span id="todayDateDisplay"></span>)</h3>
+                    <span class="badge badge-amber">Active Members Check-In / Out</span>
+                </div>
+                <div class="table-responsive">
+                    <table class="data-table">
+                        <thead>
+                        <tr>
+                            <th>ID & Name</th>
+                            <th>Entry Time</th>
+                            <th>Exit Time</th>
+                            <th>Total Hours</th>
+                            <th>Action</th>
+                        </tr>
+                        </thead>
+                        <tbody id="attendanceTbody"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="card mt-20">
+                <div class="card-header">
+                    <h3>Daily Attendance Log Summary</h3>
+                </div>
+                <div class="table-responsive">
+                    <table class="data-table">
+                        <thead>
+                        <tr>
+                            <th>Unique ID</th>
+                            <th>Name</th>
+                            <th>Entry</th>
+                            <th>Exit</th>
+                            <th>Total Hours</th>
+                            <th>Visit # Today</th>
+                        </tr>
+                        </thead>
+                        <tbody id="dailySummaryTbody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. TRAINER DETAILS -->
+        <section id="sec-trainers" class="page-section">
+            <div class="two-col-grid">
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Add New Trainer</h3>
+                    </div>
+                    <form id="addTrainerForm" class="form-grid">
+                        <div class="form-group span-2">
+                            <label>Trainer Source</label>
+                            <select id="trainerSourceType">
+                                <option value="external">External / New Trainer</option>
+                                <option value="member">Promote Existing Gym Member</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group span-2 hidden" id="existingMemberTrainerGroup">
+                            <label>Select Existing Member</label>
+                            <select id="existingMemberSelect"></select>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Trainer Name *</label>
+                            <input type="text" id="trainerName" required />
+                        </div>
+
+                        <div class="form-group">
+                            <label>Phone Number *</label>
+                            <input type="tel" id="trainerPhone" required />
+                        </div>
+
+                        <div class="form-group">
+                            <label>Experience *</label>
+                            <input type="text" id="trainerExp" placeholder="e.g., 5 Years Certified" required />
+                        </div>
+
+                        <div class="form-group">
+                            <label>Trainer Photo</label>
+                            <input type="file" id="trainerPhoto" accept="image/*" />
+                        </div>
+
+                        <div class="span-2">
+                            <button type="submit" class="btn btn-primary w-100">➕ Save Trainer</button>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Gym Trainers & Assigned Members</h3>
+                    </div>
+                    <div class="trainer-list" id="trainerCardsList"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. ADD-ON ITEM -->
+        <section id="sec-addons" class="page-section">
+            <div class="two-col-grid">
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Add-On Store & Accessories</h3>
+                        <span class="badge badge-amber">Select Items</span>
+                    </div>
+                    <div class="addon-grid" id="addonStoreGrid"></div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Member Add-On Billing</h3>
+                    </div>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label>Unique ID *</label>
+                            <div class="input-with-btn">
+                                <input type="text" id="addonMemberId" placeholder="e.g., FIG-1001" />
+                                <button type="button" class="btn btn-outline" id="btnFetchAddonMember">Find</button>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Name</label>
+                            <input type="text" id="addonMemberName" readonly class="readonly-input" placeholder="Auto-filled member name" />
+                        </div>
+                    </div>
+
+                    <hr class="divider" />
+                    <h4 class="sub-heading">Selected Add-On Cart</h4>
+                    <div id="addonCartList" class="cart-list">
+                        <p class="muted">No items selected yet. Click "Select" on any item.</p>
+                    </div>
+                    <div class="cart-total">
+                        <span>Add-On Total:</span>
+                        <strong id="addonCartTotal">0 Tk</strong>
+                    </div>
+
+                    <div class="form-group mt-16">
+                        <label>Paid Now for Add-On (Tk)</label>
+                        <input type="number" id="addonPaidNow" value="0" min="0" />
+                    </div>
+
+                    <div class="btn-stack mt-16">
+                        <button class="btn btn-primary w-100" id="btnAddonWithBilling">
+                            💳 Add with Billing
+                        </button>
+                        <button class="btn btn-outline w-100" id="btnSendAddonToReceipt">
+                            🧾 Proceed to Money Receipt
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 8. BILLING SECTION -->
+        <section id="sec-billing" class="page-section">
+            <div class="card">
+                <div class="card-header">
+                    <h3>Billing Management Table</h3>
+                    <span class="badge badge-amber">Complete Financial Ledger</span>
+                </div>
+                <div class="table-responsive">
+                    <table class="data-table">
+                        <thead>
+                        <tr>
+                            <th>Id</th>
+                            <th>Name</th>
+                            <th>Total</th>
+                            <th>Add-On</th>
+                            <th>Amount</th>
+                            <th>Add-On Item</th>
+                            <th>Paid</th>
+                            <th>Due</th>
+                            <th>Payment</th>
+                        </tr>
+                        </thead>
+                        <tbody id="billingMainTbody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- 9. MONEY RECEIPT -->
+        <section id="sec-receipt" class="page-section">
+            <div class="two-col-grid">
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Generate Money Receipt</h3>
+                    </div>
+                    <form id="receiptForm" class="form-grid">
+                        <div class="form-group">
+                            <label>1. Input Unique ID *</label>
+                            <div class="input-with-btn">
+                                <input type="text" id="rcptUniqueId" placeholder="e.g., FIG-1001" required />
+                                <button type="button" class="btn btn-outline" id="btnFetchReceiptMember">Auto-Fill</button>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>2. Member Name</label>
+                            <input type="text" id="rcptName" readonly class="readonly-input" />
+                        </div>
+
+                        <div class="form-group">
+                            <label>3. Date</label>
+                            <input type="date" id="rcptDate" required />
+                        </div>
+
+                        <div class="form-group">
+                            <label>4. Time</label>
+                            <input type="text" id="rcptTime" required />
+                        </div>
+
+                        <div class="form-group span-2">
+                            <label>5. Description / Package & Add-On Items</label>
+                            <textarea id="rcptItemsDesc" rows="3" placeholder="Package or Add-on details..."></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label>6. Total Payable Amount (Tk)</label>
+                            <input type="number" id="rcptTotal" min="0" required />
+                        </div>
+
+                        <div class="form-group">
+                            <label>7. Paid Amount (Tk)</label>
+                            <input type="number" id="rcptPaid" min="0" required />
+                        </div>
+
+                        <div class="form-group">
+                            <label>8. Due Amount (Tk)</label>
+                            <input type="number" id="rcptDue" readonly class="readonly-input" />
+                        </div>
+
+                        <div class="form-group">
+                            <label>9. Prepared By Manager (Active)</label>
+                            <input type="text" id="rcptManager" readonly class="readonly-input" />
+                        </div>
+
+                        <div class="span-2">
+                            <button type="submit" class="btn btn-primary w-100">🧾 Update Receipt & Stamp Seal</button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- PRINTABLE RECEIPT PREVIEW -->
+                <div class="card receipt-paper-wrap">
+                    <div class="receipt-paper" id="printableReceipt">
+                        <div class="rcpt-top">
+                            <h2>FITNESS IRON GYM</h2>
+                            <p>Official Money Receipt | Author: Md. Aynal Islam</p>
+                            <span class="rcpt-no" id="viewRcptNo">Receipt #FIG-RC-001</span>
+                        </div>
+
+                        <div class="rcpt-meta">
+                            <div><strong>Unique ID:</strong> <span id="viewRcptId">---</span></div>
+                            <div><strong>Date:</strong> <span id="viewRcptDate">---</span></div>
+                            <div><strong>Name:</strong> <span id="viewRcptName">---</span></div>
+                            <div><strong>Time:</strong> <span id="viewRcptTime">---</span></div>
+                        </div>
+
+                        <table class="rcpt-table">
+                            <thead>
+                            <tr>
+                                <th>Particulars / Add-On Items</th>
+                                <th class="text-right">Amount</th>
+                            </tr>
+                            </thead>
+                            <tbody id="viewRcptItemsBody">
+                            <tr>
+                                <td>Membership / Add-On Charges</td>
+                                <td class="text-right">0 Tk</td>
+                            </tr>
+                            </tbody>
+                        </table>
+
+                        <div class="rcpt-totals">
+                            <div><span>Total Payable Amount:</span> <strong id="viewRcptTotal">0 Tk</strong></div>
+                            <div><span>Paid Amount:</span> <strong id="viewRcptPaid">0 Tk</strong></div>
+                            <div><span>Due Amount:</span> <strong id="viewRcptDue">0 Tk</strong></div>
+                        </div>
+
+                        <div class="rcpt-bottom">
+                            <div class="seal-box">
+                                <div id="viewRcptSeal" class="seal seal-paid">PAID</div>
+                            </div>
+                            <div class="sign-box">
+                                <strong id="viewRcptManager">Md. Aynal Islam</strong>
+                                <span>Prepared By (Active Manager)</span>
+                            </div>
+                        </div>
+                    </div>
+                    <button class="btn btn-outline w-100 mt-16" onclick="window.print()">🖨️ Print Money Receipt</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 10. ADMIN PORTAL -->
+        <section id="sec-admin" class="page-section">
+            <div class="admin-tabs">
+                <button class="admin-tab-btn active" data-tab="admin-summary">📊 Attendance Summary</button>
+                <button class="admin-tab-btn" data-tab="admin-cancel">🚫 Cancel Membership</button>
+                <button class="admin-tab-btn" data-tab="admin-reported">🚩 Reported Members</button>
+                <button class="admin-tab-btn" data-tab="admin-package">📦 Create Package</button>
+                <button class="admin-tab-btn" data-tab="admin-addon">🛍️ Create Add-On</button>
+                <button class="admin-tab-btn" data-tab="admin-manager">👔 Manager Control</button>
+                <button class="admin-tab-btn" data-tab="admin-billing">💳 Billing Manage</button>
+            </div>
+
+            <!-- Admin 3: Attendance Summary -->
+            <div class="admin-pane active" id="admin-summary">
+                <div class="kpi-grid">
+                    <div class="kpi-card">
+                        <small>Active Members</small>
+                        <h3 id="kpiActiveTotal">0</h3>
+                    </div>
+                    <div class="kpi-card kpi-green">
+                        <small>Present Today</small>
+                        <h3 id="kpiPresentToday">0</h3>
+                    </div>
+                    <div class="kpi-card kpi-red">
+                        <small>Absent Today</small>
+                        <h3 id="kpiAbsentToday">0</h3>
+                    </div>
+                    <div class="kpi-card kpi-amber">
+                        <small>Attended > 1 Time Today</small>
+                        <h3 id="kpiMultiVisit">0</h3>
+                    </div>
+                </div>
+
+                <div class="card mt-20">
+                    <div class="card-header">
+                        <h3>Members Who Attended More Than Once Today</h3>
+                    </div>
+                    <ul id="multiVisitList" class="simple-list"></ul>
+                </div>
+            </div>
+
+            <!-- Admin 1: Cancel Membership -->
+            <div class="admin-pane" id="admin-cancel">
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Cancel Active Membership (Crime / Policy Violation)</h3>
+                    </div>
+                    <form id="adminCancelForm" class="form-grid">
+                        <div class="form-group">
+                            <label>Select Active Member *</label>
+                            <select id="adminCancelSelect" required></select>
+                        </div>
+                        <div class="form-group">
+                            <label>Reason for Cancellation *</label>
+                            <input type="text" id="adminCancelReason" placeholder="e.g., Discipline or rule violation" required />
+                        </div>
+                        <div class="span-2">
+                            <button type="submit" class="btn btn-danger">🚫 Cancel Membership Immediately</button>
+                        </div>
+                    </form>
+
+                    <h4 class="mt-20 mb-10">Cancelled Members History</h4>
+                    <div class="table-responsive">
+                        <table class="data-table">
+                            <thead>
+                            <tr><th>ID</th><th>Name</th><th>Phone</th><th>Reason</th><th>Action</th></tr>
+                            </thead>
+                            <tbody id="cancelledMembersTbody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Admin 2: Reported Membership -->
+            <div class="admin-pane" id="admin-reported">
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Report Active Member</h3>
+                    </div>
+                    <form id="adminReportForm" class="form-grid">
+                        <div class="form-group">
+                            <label>Select Active Member *</label>
+                            <select id="adminReportSelect" required></select>
+                        </div>
+                        <div class="form-group">
+                            <label>Crime / Incident Report Details *</label>
+                            <input type="text" id="adminReportReason" placeholder="Describe incident..." required />
+                        </div>
+                        <div class="span-2">
+                            <button type="submit" class="btn btn-warning">🚩 File Report</button>
+                        </div>
+                    </form>
+
+                    <h4 class="mt-20 mb-10">Reported Members Log</h4>
+                    <div class="table-responsive">
+                        <table class="data-table">
+                            <thead>
+                            <tr><th>ID</th><th>Name</th><th>Report Note</th><th>Status</th><th>Action</th></tr>
+                            </thead>
+                            <tbody id="reportedMembersTbody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Admin 4: Create Package -->
+            <div class="admin-pane" id="admin-package">
+                <div class="two-col-grid">
+                    <div class="card">
+                        <div class="card-header"><h3>Create New Subscription Package</h3></div>
+                        <form id="createPackageForm" class="form-grid">
+                            <div class="form-group">
+                                <label>Package Name *</label>
+                                <input type="text" id="newPkgName" placeholder="e.g., Package 4: Couple Offer" required />
+                            </div>
+                            <div class="form-group">
+                                <label>Duration (Days) *</label>
+                                <input type="number" id="newPkgDays" placeholder="e.g., 90" min="1" required />
+                            </div>
+                            <div class="form-group">
+                                <label>Allowed Shift / Time *</label>
+                                <input type="text" id="newPkgTime" placeholder="e.g., Combined Time / Evening Only" required />
+                            </div>
+                            <div class="form-group">
+                                <label>Price (Tk) *</label>
+                                <input type="number" id="newPkgPrice" placeholder="e.g., 3500" min="0" required />
+                            </div>
+                            <div class="span-2">
+                                <button type="submit" class="btn btn-primary w-100">➕ Add Package</button>
+                            </div>
+                        </form>
+                    </div>
+                    <div class="card">
+                        <div class="card-header"><h3>Available Packages</h3></div>
+                        <div id="adminPackageList" class="simple-list"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Admin 5: Create Add-On Item -->
+            <div class="admin-pane" id="admin-addon">
+                <div class="card">
+                    <div class="card-header"><h3>Create New Add-On Item</h3></div>
+                    <form id="createAddonForm" class="form-grid">
+                        <div class="form-group">
+                            <label>Item Name *</label>
+                            <input type="text" id="newAddonName" placeholder="e.g., Whey Protein Isolate" required />
+                        </div>
+                        <div class="form-group">
+                            <label>Size / Weight *</label>
+                            <input type="text" id="newAddonSize" placeholder="e.g., 2 lbs / XL / 500ml" required />
+                        </div>
+                        <div class="form-group">
+                            <label>Price (Tk) *</label>
+                            <input type="number" id="newAddonPrice" min="0" required />
+                        </div>
+                        <div class="form-group">
+                            <label>Item Photo</label>
+                            <input type="file" id="newAddonPhoto" accept="image/*" />
+                        </div>
+                        <div class="span-2">
+                            <button type="submit" class="btn btn-primary">➕ Publish Add-On Item</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Admin Manager Control -->
+            <div class="admin-pane" id="admin-manager">
+                <div class="two-col-grid">
+                    <div class="card">
+                        <div class="card-header"><h3>Add New Manager</h3></div>
+                        <form id="addManagerForm" class="form-grid">
+                            <div class="form-group">
+                                <label>Manager Unique ID *</label>
+                                <input type="text" id="mgrId" placeholder="e.g., MGR-02" required />
+                            </div>
+                            <div class="form-group">
+                                <label>Manager Name *</label>
+                                <input type="text" id="mgrName" required />
+                            </div>
+                            <div class="form-group">
+                                <label>Phone Number *</label>
+                                <input type="tel" id="mgrPhone" required />
+                            </div>
+                            <div class="form-group">
+                                <label>NID (PDF Upload)</label>
+                                <input type="file" id="mgrNidPdf" accept="application/pdf" />
+                            </div>
+                            <div class="form-group span-2">
+                                <label>Manager Photo</label>
+                                <input type="file" id="mgrPhoto" accept="image/*" />
+                            </div>
+                            <div class="span-2">
+                                <button type="submit" class="btn btn-primary w-100">➕ Add Manager</button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <h3>All Managers (Single Active Policy)</h3>
+                        </div>
+                        <p class="muted mb-10">Only one manager can be active at a time. Activating one automatically sets others to inactive.</p>
+                        <div id="managerListContainer" class="trainer-list"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Admin Billing Manage -->
+            <div class="admin-pane" id="admin-billing">
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Billing Manage (Active Members)</h3>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="data-table">
+                            <thead>
+                            <tr>
+                                <th>Id</th>
+                                <th>Name</th>
+                                <th>Total</th>
+                                <th>Add-On</th>
+                                <th>Amount</th>
+                                <th>Add-On Item</th>
+                                <th>Paid</th>
+                                <th>Due</th>
+                                <th>Payment</th>
+                            </tr>
+                            </thead>
+                            <tbody id="billingAdminTbody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+</div>
+
+<!-- MEMBER WHOLE DETAILS MODAL -->
+<div class="modal-backdrop hidden" id="memberModal">
+    <div class="modal-card">
+        <div class="modal-header">
+            <h3 id="modalMemberTitle">Member Full Profile</h3>
+            <button class="btn-close" id="closeMemberModal">✕</button>
+        </div>
+        <div class="modal-body" id="modalMemberBody"></div>
+    </div>
+</div>
+
+<!-- TOAST NOTIFICATION -->
+<div id="toastBox" class="toast hidden"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
