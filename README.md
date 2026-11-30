@@ -1,5 +1,21 @@
 # 🏋️ Fitness Iron Gym – Management System
 
+## 🌐 Live Demo
+
+<p align="center">
+  <a href="https://nayeem-diu.github.io/gym-management-system/" target="_blank">
+    <img src="https://img.shields.io/badge/🚀_LIVE_DEMO-Visit_Website-success?style=for-the-badge" alt="Live Demo">
+  </a>
+</p>
+
+<p align="center">
+  **Fitness Iron Gym – Management System**
+  <br>
+  Explore the live application and experience its features.
+</p>
+
+🔗 **Live Website:** https://nayeem-diu.github.io/gym-management-system/
+
 **A Web-Based Gym Management System**
 
 Developed by **Ishtiaque Ahmed**
